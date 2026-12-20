@@ -234,63 +234,69 @@ const getProductById = async(req, res) => {
 // Update Product endpoint
 const updateProduct = async(req, res) => {
     try {
-        if (req.params.id !== req.body.product_id) {
-            return res.status(StatusCodes.CONFLICT).json({
-                error_message: "ID mismatch between body and parameter field",
-            });
-        }
-
-        let result;
-
-        if (req.file) {
-            // call the processImage() function
-            const processedProductImageBuffer = await processImage(req.file.buffer);
-
-            // Get processed product image metadata i.e. width and height
-            const metadata = await sharp(processedProductImageBuffer).metadata();
-
-            // Prepare the product document to be stored in the database
-            const updateProductDetails = {
-                product_id: req.body.product_id,
-                product_title: req.body.product_title,
-                category: req.body.category,
-                new_price: req.body.new_price,
-                old_price: req.body.old_price,
-                available: req.body.available,
-                product_image: processedProductImageBuffer,
-                image_content_type: req.file.mimetype,
-                dimensions: {
-                    width: metadata.width,
-                    height: metadata.height,
-                },
-                image_original_size: req.file.size,
-                image_processed_size: processedProductImageBuffer.length,
-            };
-
-            // update with the "product_id" from the "params" request. Update all fields (i.e. PUT)
-            result = await ProductSchemaModel.findOneAndUpdate({ product_id: req.params.id },
-                updateProductDetails, { new: true, runValidators: true },
-            );
-            // OR const result = await ProductSchemaModel.findByIdAndUpdate(req.params.id, updateProductDetails, { new: true, runValidators: true });
-        } else {
-            // $set is used to update only the fields that changes (i.e. PATCH)
-            result = await ProductSchemaModel.findOneAndUpdate({ product_id: req.params.id }, { $set: req.body }, { new: true, runValidators: true }, );
-            // OR const result = await ProductSchemaModel.findByIdAndUpdate(req.params.id, {$set: req.body} , { new: true, runValidators: true });
-        }
-
-        if (!result) {
-            return res
-                .status(StatusCodes.NOT_FOUND)
-                .json({ error_message: "No product found with the given id" });
-        }
-        res.json({
-            success: true,
-            message: "Image updated successfully",
-            original_size: Math.round(result.image_original_size / 1024) + "KB",
-            processed_size: Math.round(result.image_processed_size / 1024) + "KB",
+      if (req.params.id !== req.body.product_id) {
+        return res.status(StatusCodes.CONFLICT).json({
+          error_message: "ID mismatch between body and parameter field",
         });
+      }
+
+      let result;
+
+      if (req.file) {
+        // call the processImage() function
+        const processedProductImageBuffer = await processImage(req.file.buffer);
+
+        // Get processed product image metadata i.e. width and height
+        const metadata = await sharp(processedProductImageBuffer).metadata();
+
+        // Prepare the product document to be stored in the database
+        const updateProductDetails = {
+          product_id: req.body.product_id,
+          product_title: req.body.product_title,
+          category: req.body.category,
+          new_price: req.body.new_price,
+          old_price: req.body.old_price,
+          available: req.body.available,
+          product_image: processedProductImageBuffer,
+          image_content_type: req.file.mimetype,
+          dimensions: {
+            width: metadata.width,
+            height: metadata.height,
+          },
+          image_original_size: req.file.size,
+          image_processed_size: processedProductImageBuffer.length,
+        };
+
+        // update with the "product_id" from the "params" request. Update all fields (i.e. PUT)
+        result = await ProductSchemaModel.findOneAndUpdate(
+          { product_id: req.params.id },
+          updateProductDetails,
+          { new: true, runValidators: true },
+        );
+        // OR const result = await ProductSchemaModel.findByIdAndUpdate(req.params.id, updateProductDetails, { new: true, runValidators: true });
+      } else {
+        // $set is used to update only the fields that changes (i.e. PATCH)
+        result = await ProductSchemaModel.findOneAndUpdate(
+          { product_id: req.params.id },
+          { $set: req.body },
+          { new: true, runValidators: true },
+        );
+        // OR const result = await ProductSchemaModel.findByIdAndUpdate(req.params.id, {$set: req.body} , { new: true, runValidators: true });
+      }
+
+      if (!result) {
+        return res
+          .status(StatusCodes.NOT_FOUND)
+          .json({ error_message: "No product found with the given id" });
+      }
+      res.json({
+        success: true,
+        message: "Product updated successfully",
+        original_size: Math.round(result.image_original_size / 1024) + "KB",
+        processed_size: Math.round(result.image_processed_size / 1024) + "KB",
+      });
     } catch (err) {
-        res.json({ error_message: "Error updating image." });
+      res.json({ error_message: "Error updating product." });
     }
 };
 
