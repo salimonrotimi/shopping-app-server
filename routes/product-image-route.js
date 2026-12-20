@@ -19,7 +19,7 @@ const {
 
 const {
   productValidationRules,
-} = require("../server-secure/validation-rule-admin");
+} = require("../validators/validation-rule-admin");
 const {
   validationRuleMiddleware,
 } = require("../middleware/validation-rule-midware");
@@ -32,7 +32,7 @@ router
     uploadFileToDBMulter.single("image"),
     productValidationRules(),
     validationRuleMiddleware,
-    uploadProductToDB
+    uploadProductToDB,
   ); // same as  router.post('/upload', uploadFileMulter.single("image"), uploadproductToDB);
 // If authentication (auth) is required before upload, then the order is as follows:
 //    router.route("/upload").post(auth, uploadFileMulter.single("image"), uploadProductToDB);
@@ -48,7 +48,7 @@ router
     uploadFileToDBMulter.single("image"),
     productValidationRules(),
     validationRuleMiddleware,
-    updateProduct
+    updateProduct,
   )
   .delete(deleteProduct);
 

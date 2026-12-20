@@ -39,7 +39,7 @@ const userValidationRules = () => {
       .isLength({ min: 8 })
       .matches(/^(?=.*\d)(?=.*[@$#!%*?&])[A-Za-z\d@$#!%*?&]{6,}$/)
       .withMessage(
-        "Password must be at least 6 characters and must have a number and a special character."
+        "Password must be at least 6 characters and must have a number and a special character.",
       ),
     body("confirm_password").custom((value, { req }) => {
       if (value !== req.body.password) {
@@ -64,10 +64,10 @@ const adminValidationRules = () => {
     body("password")
       .isLength({ min: 8 })
       .matches(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#!%*?&])[A-Za-z\d@$#!%*?&]{8,}$/
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#!%*?&])[A-Za-z\d@$#!%*?&]{8,}$/,
       )
       .withMessage(
-        "Password must be at least 8 characters with uppercase, lowercase, number, and special character."
+        "Password must be at least 8 characters with uppercase, lowercase, number, and special character.",
       ),
     body("confirm_password").custom((value, { req }) => {
       if (value !== req.body.password) {

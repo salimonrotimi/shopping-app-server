@@ -32,7 +32,7 @@ const {
   registerValidationRules,
   loginValidationRules,
   forgotPasswordValidationRules,
-} = require("../server-secure/validation-rule-user");
+} = require("../validators/validation-rule-user");
 
 const {
   validationRuleMiddleware,
@@ -71,7 +71,7 @@ router
   .post(
     forgotPasswordValidationRules(),
     validationRuleMiddleware,
-    changePassword
+    changePassword,
   );
 
 router
@@ -80,7 +80,7 @@ router
     loginRateLimit,
     loginValidationRules(),
     validationRuleMiddleware,
-    login
+    login,
   ); // same as  router.post('/login', login)
 
 router.route("/refresh-token").post(refreshRateLimit, refreshTokenJWT);

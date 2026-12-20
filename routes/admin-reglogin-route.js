@@ -15,7 +15,7 @@ const {
   registerValidationRules,
   loginValidationRules,
   forgotPasswordValidationRules,
-} = require("../server-secure/validation-rule-admin");
+} = require("../validators/validation-rule-admin");
 
 const {
   validationRuleMiddleware,
